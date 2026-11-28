@@ -3,6 +3,9 @@
 #include "libros.h"
 #include "utilidades.h"
 
+
+
+
 void registrar_libro(Libro inventario[], int *total_libros)
 {
 
@@ -38,6 +41,13 @@ void registrar_libro(Libro inventario[], int *total_libros)
     inventario[*total_libros].codigo = codigo;
 
     printf("Ingrese el autor: ");
+
+    if (leer_texto(inventario[*total_libros].autor,
+                   sizeof(inventario[*total_libros].autor)) == 0)
+    {
+        printf("Error: Autor invalido.\n");
+        return;
+    }
 
     fgets(inventario[*total_libros].autor,
           sizeof(inventario[*total_libros].autor),
@@ -89,7 +99,19 @@ void registrar_libro(Libro inventario[], int *total_libros)
 
 
 
-void buscar_libro_titulo(const Libro inventario[], int total_libros)
+
+
+
+
+
+
+
+
+
+
+
+
+void buscar_libro_subtitulo(const Libro inventario[], int total_libros)
 {
     char busqueda[60];
     int encontrados = 0;
@@ -108,7 +130,6 @@ void buscar_libro_titulo(const Libro inventario[], int total_libros)
         return;
     }
 
-    // Eliminar el salto de linea
     size_t longitud = strcspn(busqueda, "\n");
 
     if (busqueda[longitud] == '\n')
@@ -157,6 +178,9 @@ void buscar_libro_titulo(const Libro inventario[], int total_libros)
         printf("No se encontraron libros con ese subtitulo.\n");
     }
 }
+
+
+
 
 
 
