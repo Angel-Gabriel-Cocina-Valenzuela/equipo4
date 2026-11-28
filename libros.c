@@ -89,17 +89,74 @@ void registrar_libro(Libro inventario[], int *total_libros)
 
 
 
-
-
-
-
 void buscar_libro_titulo(const Libro inventario[], int total_libros)
 {
-    printf("pendiente buscar libro por titulo]");
+    char busqueda[60];
+    int encontrados = 0;
+
+    if (total_libros == 0)
+    {
+        printf("No hay libros registrados.\n");
+        return;
+    }
+
+    printf("Ingrese el subtitulo a buscar: ");
+
+    if (fgets(busqueda, sizeof(busqueda), stdin) == NULL)
+    {
+        printf("Error al leer la busqueda.\n");
+        return;
+    }
+
+    // Eliminar el salto de linea
+    size_t longitud = strcspn(busqueda, "\n");
+
+    if (busqueda[longitud] == '\n')
+    {
+        busqueda[longitud] = '\0';
+    }
+    else
+    {
+        int c = getchar();
+
+        if (c != '\n' && c != EOF)
+        {
+            while ((c = getchar()) != '\n' && c != EOF)
+            {
+            }
+
+            printf("El texto de busqueda es demasiado largo.\n");
+            return;
+        }
+    }
+
+    if (busqueda[0] == '\0')
+    {
+        printf("La busqueda no puede estar vacia.\n");
+        return;
+    }
+
+    for (int i = 0; i < total_libros; i++)
+    {
+        if (strstr(inventario[i].subtitulo, busqueda) != NULL)
+        {
+            printf("\nCodigo: %d\n", inventario[i].codigo);
+            printf("Titulo: %s\n", inventario[i].titulo);
+            printf("Subtitulo: %s\n", inventario[i].subtitulo);
+            printf("Autor: %s\n", inventario[i].autor);
+            printf("Ejemplares disponibles: %d\n",
+                   inventario[i].ejemplares_disponibles);
+            printf("---------------------------\n");
+
+            encontrados++;
+        }
+    }
+
+    if (encontrados == 0)
+    {
+        printf("No se encontraron libros con ese subtitulo.\n");
+    }
 }
-
-
-
 
 
 
