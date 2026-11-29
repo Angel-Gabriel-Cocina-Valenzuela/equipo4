@@ -57,7 +57,7 @@ int main() {
             ver_alumnos_retrasados(prestamos, total_prestamos, alumnos, total_alumnos, inventario, total_libros, fecha_actual);
             break;
         case 8:
-            reporte_mas_prestados(inventario, total_libros);
+            reporte_mas_prestados(inventario, total_libros, prestamos, total_prestamos);
             break;
         case 9:
             printf("Salir\n");

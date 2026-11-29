@@ -39,6 +39,19 @@ void ver_alumnos_retrasados(const Prestamo prestamos[], int total_prestamos,
             }
 }
 
-void reporte_mas_prestados(const Libro inventario[], int total_libros) {
-    printf("pendiente reporte de mas prestados");
+void reporte_mas_prestados(const Libro inventario[], int total_libros, const Prestamo prestamos[], int total_prestamos){
+
+    int mes,anio;
+    printf("REPORTE DE LIBROS MAS PRESTADOS\n");
+
+     mes=leer_entero_validado("seleccione el mes que desea consultar (1-12): ");
+                                scanf("%d",&mes);
+     anio=leer_entero_validado("ingrese el año correspondiente: ");
+                                scanf("%d",&anio);
+
+        if(mes<1||mes>12){
+            printf("El mes que ingreso no es valido\n");
+
+            return;
+        }
 }
