@@ -20,7 +20,7 @@ int main() {
     do{
         printf("SISTEMA DE BIBLIOTECA DE UNA SECUNDARIA\n");
         printf("1.Registrar libros\n");
-        printf("2.Buscar libro por subtitulo\n");
+        printf("2.Buscar libro por titulo y/o subtitulo\n");
         printf("3.Registrar alumno\n");
         printf("4.Registrar prestamo\n");
         printf("5.Registrar devolucion\n");
@@ -38,7 +38,6 @@ int main() {
             break;
         case 2:
             buscar_libro_titulo(inventario, total_libros);
-            //pendiente llamar funcion para buscar libros por subtitulo
             break;
         case 3:
             registrar_alumno(alumnos, &total_alumnos);
