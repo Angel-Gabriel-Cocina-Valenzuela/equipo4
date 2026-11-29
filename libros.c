@@ -3,6 +3,23 @@
 #include "libros.h"
 #include "utilidades.h"
 
+// Funcion sencilla para leer frases con espacios sin usar scanf
+static void leer_cadena(const char mensaje[], char destino[], int tam) {
+    printf("%s", mensaje);
+    fgets(destino, tam, stdin);
+    destino[strcspn(destino, "\r\n")] = '\0'; // Quita el Enter del final
+}
+
+// Busca un libro por codigo y regresa su posicion en el arreglo (-1 si no existe)
+int buscar_indice_libro(const Libro inventario[], int total_libros, int codigo_libro) {
+    int i;
+    for (i = 0; i < total_libros; i++) {
+        if (inventario[i].codigo == codigo_libro) {
+            return i;
+        }
+    }
+    return -1;
+}
 
 void registrar_libro(Libro inventario[], int *total_libros) {
     Libro nuevo;
@@ -16,7 +33,7 @@ void registrar_libro(Libro inventario[], int *total_libros) {
         return;
     }
 
-    // Pedimos codigo y verificamo que no exista ya
+    // Pedimos codigo y verificamos que no exista ya
     while (codigo_repetido) {
         nuevo.codigo = leer_entero_validado("Codigo del libro (1 - 99999): ", 1, 99999);
         if (buscar_indice_libro(inventario, *total_libros, nuevo.codigo) != -1) {
@@ -27,9 +44,9 @@ void registrar_libro(Libro inventario[], int *total_libros) {
     }
 
     // Leemos datos de texto (solo el subtitulo permite quedar vacio)
-    leer_texto("Titulo: ", nuevo.titulo, sizeof(nuevo.titulo), 0);
-    leer_texto("Subtitulo (Enter para omitir): ", nuevo.subtitulo, sizeof(nuevo.subtitulo), 1);
-    leer_texto("Autor: ", nuevo.autor, sizeof(nuevo.autor), 0);
+    leer_cadena("Titulo: ", nuevo.titulo, sizeof(nuevo.titulo));
+    leer_cadena("Subtitulo (Enter para omitir): ", nuevo.subtitulo, sizeof(nuevo.subtitulo));
+    leer_cadena("Autor: ", nuevo.autor, sizeof(nuevo.autor));
 
     // Pedir ejemplares e inicializar valores por defecto
     nuevo.ejemplares_totales = leer_entero_validado("Cantidad de ejemplares: ", 1, 500);
@@ -44,44 +61,40 @@ void registrar_libro(Libro inventario[], int *total_libros) {
 }
 
 void buscar_libro_titulo(const Libro inventario[], int total_libros) {
-    printf("Pendiente buscar libro por titulo\n");
-}
-
-// Busca un libro por codigo y regresa su posicion en el arreglo (-1 si no existe)
-int buscar_indice_libro(const Libro inventario[], int total_libros, int codigo_libro) {
+    char busqueda[60];
     int i;
+    int encontrados = 0;
+
+    printf("\n--- BUSCAR LIBRO POR TITULO ---\n");
+
+    // Verificamos que haya libros registrados antes de buscar
+    if (total_libros == 0) {
+        printf("No hay libros registrados en el inventario.\n");
+        return;
+    }
+
+    // Leemos la palabra o frase a buscar
+    leer_cadena("Ingrese palabra o titulo a buscar: ", busqueda, sizeof(busqueda));
+
+    // Recorremos el inventario buscando coincidencias parciales en titulo o subtitulo
     for (i = 0; i < total_libros; i++) {
-        if (inventario[i].codigo == codigo_libro) {
-            return i;
+        if (strstr(inventario[i].titulo, busqueda) != NULL ||
+            strstr(inventario[i].subtitulo, busqueda) != NULL) {
+
+            printf("\nCodigo: %d | Titulo: %s", inventario[i].codigo, inventario[i].titulo);
+            if (strlen(inventario[i].subtitulo) > 0) {
+                printf(" (%s)", inventario[i].subtitulo);
+            }
+            printf("\nAutor: %s | Disponibles: %d de %d\n",
+                   inventario[i].autor,
+                   inventario[i].ejemplares_disponibles,
+                   inventario[i].ejemplares_totales);
+            encontrados++;
         }
     }
-    return -1;
+
+    // Si no hubo ninguna coincidencia, avisamos al usuario
+    if (encontrados == 0) {
+        printf("No se encontraron libros con ese texto.\n");
+    }
 }
-
-///////////////////////////////////////////////////////////////////////////
-// pendiente pq no sé muy bien q rollo o cómo manejarlo bien bien bien
-
-/* Funcion auxiliar privada para leer cadenas con espacios sin dejar basura en el teclado 
-static void leer_texto(const char mensaje[], char destino[], int tam, int permitir_vacio) {
-    int valido = 0;
-
-    while (!valido) {
-        printf("%s", mensaje);
-        if (fgets(destino, tam, stdin) != NULL) {
-            // Si el usuario escribio mas caracteres de los permitidos, limpia el resto
-            if (strchr(destino, '\n') == NULL) {
-                int c;
-                while ((c = getchar()) != '\n' && c != EOF);
-            }
-
-            // Quita el salto de linea final
-            destino[strcspn(destino, "\r\n")] = '\0';
-
-            if (strlen(destino) > 0 || permitir_vacio) {
-                valido = 1;
-            } else {
-                printf("Error: Este campo no puede quedar vacio.\n");
-            }
-        }
-    }
-}*/
