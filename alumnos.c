@@ -144,21 +144,23 @@ void consultar_prestamos_alumno(const Alumno alumnos[], int total_alumnos,
     int encontrados = 0;
     for (int i = 0; i < total_prestamos; i++) {
         if (prestamos[i].codigo_alumno == codigo_alumno && prestamos[i].estatus == 0) {
-        int idx_libro = prestamos[i].codigo_libro;
-        const char *titulo_libro = (idx_libro >= 0 && idx_libro < total_libros)
-                ? inventario[idx_libro].titulo
-                : "Libro desconocido";
+            const char *titulo_libro = "Libro desconocido";
+            for (int j = 0; j < total_libros; j++) {
+                if (inventario[j].codigo == prestamos[i].codigo_libro) {
+                    titulo_libro = inventario[j].titulo;
+                    break;
+                }
+            }
 
-        printf("- Folio #%d | Libro: %s | Entrega limite: %02d/%02d/%04d\n",
-            prestamos[i].folio,
-            titulo_libro,
-            prestamos[i].fecha_entrega.dia,
-            prestamos[i].fecha_entrega.mes,
-            prestamos[i].fecha_entrega.anio);
+            printf("- Folio #%d | Libro: %s | Entrega limite: %02d/%02d/%04d\n",
+                   prestamos[i].folio,
+                   titulo_libro,
+                   prestamos[i].fecha_entrega.dia,
+                   prestamos[i].fecha_entrega.mes,
+                   prestamos[i].fecha_entrega.anio);
             encontrados++;
         }
     }
-
     if (encontrados == 0) {
         printf("Este alumno no tiene prestamos activos actualmente.\n");
     }
