@@ -15,10 +15,11 @@ int main() {
     int total_alumnos = 0;
     int total_prestamos = 0;
     int opcion;
+    int opcion_ingresada,caracter;
     Fecha fecha_actual;
 
     do{
-        printf("SISTEMA DE BIBLIOTECA DE UNA SECUNDARIA\n");
+        printf("\n==SISTEMA DE BIBLIOTECA DE UNA SECUNDARIA==\n");
         printf("1.Registrar libros\n");
         printf("2.Buscar libro por titulo y/o subtitulo\n");
         printf("3.Registrar alumno\n");
@@ -30,7 +31,18 @@ int main() {
         printf("9.Salir\n");
 
         printf("Seleccione una opcion: ");
-        scanf("%d",&opcion);
+        opcion_ingresada=scanf("%d",&opcion);
+
+        //este es para validar que la entrada sea un numero y limpia el bufer para evitar bucles infinitoscon letras o caracteres sobrantes cuando se use el scanf
+        if(opcion_ingresada != 1){
+            printf("\n Error: la opcion que debe ingresar debe ser un numero");
+            while((caracter=getchar())!= '\n' && caracter != EOF){
+            }
+            opcion=0;
+        }else{
+            while((caracter=getchar())!= '\n' && caracter != EOF){
+            }
+        }
 
     switch(opcion){
         case 1:
@@ -62,7 +74,7 @@ int main() {
             printf("Salir\n");
             break;
         default:
-            printf("Opcion ingresada no valida\n");
+            printf("\n Opcion ingresada no valida\n");
             break;
     }
 

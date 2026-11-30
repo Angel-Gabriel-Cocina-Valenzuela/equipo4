@@ -47,10 +47,10 @@ void reporte_mas_prestados(const Libro inventario[], int total_libros, const Pre
     int indice_libros[MAX_LIBROS];
 
 
-    printf("REPORTE DE LIBROS MAS PRESTADOS\n");
+    printf("--REPORTE DE LIBROS MAS PRESTADOS--\n");
 
-     mes=leer_entero_validado("seleccione el mes que desea consultar (1-12): ");
-     anio=leer_entero_validado("ingrese el año correspondiente: ");
+     mes=leer_entero_validado("seleccione el mes que desea consultar (1-12): ",1,12);
+     anio=leer_entero_validado("ingrese el anio correspondiente: ",2000,2026);
 
         if(mes<1||mes>12){
             printf("El mes que ingreso no es valido\n");
@@ -69,9 +69,9 @@ void reporte_mas_prestados(const Libro inventario[], int total_libros, const Pre
         for(int i=0;i<total_libros;i++){ //for para llenar los indices
             indice_libros[i]=i;
         }
-        for(int i=0;i<total_libros;i++){
+        for(int i=0;i<total_libros;i++){ //for anidados para ordenar los libros de mayor a menor segun la cantidad de prestamos registrados
             for(int j=0;j<total_libros-i-1;j++){
-                if(total_prestamos_libro[indice_libros[j]]<total_prestamos_libros[indice_libros[j+1]]){
+                if(total_prestamos_libro[indice_libros[j]]<total_prestamos_libro[indice_libros[j+1]]){
                     int temp=indice_libros[j]; //guarda de manera temporal el indice actual
                     indice_libros[j]=indice_libros[j+1];
                     indice_libros[j+1]=temp;
