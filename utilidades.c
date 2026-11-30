@@ -2,7 +2,23 @@
 #include "utilidades.h"
 
 int leer_entero_validado(const char mensaje[], int min, int max) {
-    return min;
+    int valor;
+    int leido;
+    int c;
+
+    while (1) {
+        printf("%s", mensaje);
+        leido = scanf("%d", &valor);
+
+        // Limpiar el resto de la linea (incluyendo el '\n' para no romper fgets)
+        while ((c = getchar()) != '\n' && c != EOF);
+
+        if (leido == 1 && valor >= min && valor <= max) {
+            return valor;
+        }
+
+        printf("Error: Ingrese un numero entero valido entre %d y %d.\n", min, max);
+    }
 }
 
 Fecha leer_fecha_validada(const char mensaje[]) {
