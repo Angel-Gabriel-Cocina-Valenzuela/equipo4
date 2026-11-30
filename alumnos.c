@@ -19,7 +19,7 @@ void registrar_alumno(Alumno alumnos[], int *total_alumnos) {
         return;
     }
 
-    int codigo = leer_entero_validado("\nIngrese el codigo/matricula del alumno: ", 1, 99999999);
+    int codigo = leer_entero_validado("\nIngrese el codigo/matricula del alumno: ", 1, 999999999);
 
     if (buscar_indice_alumno(alumnos, *total_alumnos, codigo) != -1) {
         printf("Error: Ya existe un alumno registrado con el codigo %d.\n", codigo);
@@ -121,7 +121,7 @@ void consultar_prestamos_alumno(const Alumno alumnos[], int total_alumnos,
 
     int idx_alumno = -1;
     if (opcion == 1) {
-        int codigo = leer_entero_validado("Ingrese el codigo del alumno: ", 1, 99999999);
+        int codigo = leer_entero_validado("Ingrese el codigo del alumno: ", 1, 999999999);
         idx_alumno = buscar_indice_alumno(alumnos, total_alumnos, codigo);
         if (idx_alumno == -1) {
             printf("Error: No se encontro ningun alumno con el codigo %d.\n", codigo);
